@@ -1,0 +1,8 @@
+CREATE KEYSPACE Aviones WITH REPLICATION = {'class' : 'SimpleStrategy', 'replication_factor' : 3 } IF NOT EXISTS;
+USE Aviones;
+CREATE TABLE vuelos (Salida text, Destino text, Horario_salida int, Horario_llegada int, Fecha time, Destino_x int,Destino_y int, Numero int, Velocidad int, PRIMARY KEY (Fecha)) IF NOT EXISTS
+CREATE TABLE aeropuertos (Nombre text, Latitud text, Longitud text, Continente text, PRIMARY KEY (Continente)) IF NOT EXISTS
+INSERT INTO vuelos (Salida, Destino, Horario_salida, Horario_llegada, Fecha, Destino_x, Destino_y, Numero, Velocidad) VALUES (Aeropuerto Internacional de Ezeiza, Aeropuerto Internacional El Dorado, 22:30, 23:00, 2024-11-12, -74.1469, 4.7016, 105, 325) IF NOT EXISTS
+INSERT INTO vuelos (Salida, Destino, Horario_salida, Horario_llegada, Fecha, Destino_x, Destino_y, Numero, Velocidad) VALUES (Aeropuerto Internacional de Ezeiza, Aeropuerto Internacional de la Ciudad de México, 22:00, 23:00, 2024-11-12, -99.0721, 19.4361, 45, 402) IF NOT EXISTS
+INSERT INTO vuelos (Salida, Destino, Horario_salida, Horario_llegada, Fecha, Destino_x, Destino_y, Numero, Velocidad) VALUES (Aeropuerto Internacional de Miami, Aeropuerto Internacional de Ezeiza, 22:00, 23:00, 2024-11-12, -58.5289, -34.8222, 78, 420) IF NOT EXISTS
+INSERT INTO vuelos (Salida, Destino, Horario_salida, Horario_llegada, Fecha, Destino_x, Destino_y, Numero, Velocidad) VALUES (Aeropuerto Internacional de Río de Janeiro-Galeão, Aeropuerto Internacional de Johannesburgo-OR Tambo, 22:00, 23:00, 2024-11-12, 28.2429, -26.1338, 178, 420) IF NOT EXISTS

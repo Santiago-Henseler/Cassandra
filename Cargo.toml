@@ -1,0 +1,48 @@
+[package]
+name = "aerolineas_rusticas"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+gui = ["chrono", "egui_extras/datepicker", "egui", "eframe", "walkers"]
+default = ["murmurhash64","serde","serde-encrypt","serde_json","rand","rsasl","chrono","sasl"]
+
+[[bin]]
+name = "main"
+path = "src/bin/app.rs"
+required-features = ["gui"]
+
+[[bin]]
+name = "console"
+path = "src/bin/console.rs"
+
+[[bin]]
+name = "new_node"
+path = "src/bin/new_node.rs"
+
+[[bin]]
+name = "sim"
+path = "src/bin/sim.rs"
+required-features = ["gui"]
+
+[[bin]]
+name = "count_keys"
+path = "src/bin/count_keys.rs"
+
+[dependencies]
+murmurhash64 = { version = "0.3.1", optional = true}
+serde = { version = "1.0.214", features = ["derive"] , optional = true}
+serde-encrypt = { version = "0.7.0", optional = true} 
+serde_json = { version = "1.0.132", optional = true}
+rand = { version = "0.8.5", optional = true}
+rsasl = { version = "2.2.0", default-features = false, optional = true, features = [
+    "provider",
+    "config_builder",
+    "scram-sha-2",
+] }
+egui = { version = "0.29.1", optional = true}
+eframe = { version = "0.29.1", optional = true}
+walkers = { version = "0.25.0", optional = true}
+egui_extras = { version = "0.29.1", optional = true}
+chrono = { version = "0.4.38", optional = true }
+sasl = { version = "*" , optional = true }

@@ -1,0 +1,68 @@
+services:
+  172-20-10-2:
+    build: .
+    <<: &default
+      image: cassandra-node 
+    hostname: 172-20-10-2
+    container_name: 172-20-10-2
+    networks:
+      cassandra-net:
+        ipv4_address: 172.20.10.2
+  172-20-10-3:
+    <<: *default
+    hostname: 172-20-10-3
+    container_name: 172-20-10-3
+    networks:
+      cassandra-net:
+        ipv4_address: 172.20.10.3
+  172-20-10-4:
+    <<: *default
+    hostname: 172-20-10-4
+    container_name: 172-20-10-4
+    networks:
+      cassandra-net:
+        ipv4_address: 172.20.10.4
+  172-20-10-5:
+    <<: *default
+    hostname: 172-20-10-5
+    container_name: 172-20-10-5
+    networks:
+      cassandra-net:
+        ipv4_address: 172.20.10.5
+  172-20-10-6:
+    <<: *default
+    hostname: 172-20-10-6
+    container_name: 172-20-10-6
+    networks:
+      cassandra-net:
+        ipv4_address: 172.20.10.6
+  172-20-10-7:
+    <<: *default
+    hostname: 172-20-10-7
+    container_name: 172-20-10-7
+    networks:
+      cassandra-net:
+        ipv4_address: 172.20.10.7
+  172-20-10-8:
+    <<: *default
+    hostname: 172-20-10-8
+    container_name: 172-20-10-8
+    networks:
+      cassandra-net:
+        ipv4_address: 172.20.10.8
+  172-20-10-9:
+    <<: *default
+    hostname: 172-20-10-9
+    container_name: 172-20-10-9
+    networks:
+      cassandra-net:
+        ipv4_address: 172.20.10.9
+
+networks:
+  cassandra-net:
+    name: cassandra-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.10.0/24
+          gateway: 172.20.10.1
